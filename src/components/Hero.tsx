@@ -72,7 +72,7 @@ const Hero = () => {
                 hidden: { opacity: 0, y: 30 },
                 visible: { opacity: 1, y: 0 }
               }}
-              className="text-6xl md:text-9xl font-black text-white leading-[1] mb-8 tracking-tighter"
+              className="text-5xl md:text-7xl font-black text-white leading-[1.1] mb-8 tracking-tighter"
             >
               অসহায় মানুষের <br />
               <span className="relative inline-block">
