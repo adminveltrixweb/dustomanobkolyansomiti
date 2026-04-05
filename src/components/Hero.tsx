@@ -24,7 +24,7 @@ const Hero = () => {
       opacity: 1,
       transition: {
         duration: 1,
-        ease: [0.16, 1, 0.3, 1] // Custom cubic-bezier for smooth "out" effect
+        ease: [0.16, 1, 0.3, 1]
       }
     }
   };
@@ -88,7 +88,7 @@ const Hero = () => {
                   className="text-5xl md:text-7xl font-black leading-tight tracking-tighter"
                 >
                   <span className="relative inline-block">
-                    <span className="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">হাসি ফোটাতে</span>
+                    <span className="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">মুখে হাসি ফোটাতে</span>
                     <motion.div 
                       initial={{ width: 0 }}
                       animate={{ width: '100%' }}
