@@ -39,7 +39,7 @@ const Projects = () => {
       title: 'পরিবেশ রক্ষা',
       desc: 'বৃক্ষরোপণ অভিযান এবং প্লাস্টিক দূষণ রোধে জনসচেতনতা তৈরি করা।',
       icon: <TreePine className="w-8 h-8" />,
-      image: 'https://images.unsplash.com/photo-1542601906990-b4d3fb773b09?auto=format&fit=crop&q=80&w=800',
+      image: 'https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&q=80&w=800',
       color: 'bg-green-500'
     }
   ];
