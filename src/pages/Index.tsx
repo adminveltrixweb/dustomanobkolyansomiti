@@ -74,7 +74,7 @@ const Index = () => {
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="text-5xl md:text-8xl font-black mb-10 tracking-tighter"
+                className="text-5xl md:text-8xl font-black mb-10 tracking-normal leading-tight"
               >
                 আমাদের লক্ষ্য ও উদ্দেশ্য
               </motion.h2>

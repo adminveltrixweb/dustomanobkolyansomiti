@@ -73,11 +73,11 @@ const Hero = () => {
               মানবতার সেবায় আমরা নিরন্তর
             </motion.div>
             
-            <div className="space-y-2 mb-8">
+            <div className="space-y-3 mb-8">
               <div className="overflow-hidden">
                 <motion.h1 
                   variants={textRevealVariants}
-                  className="text-5xl md:text-7xl font-black text-white leading-tight tracking-tighter"
+                  className="text-5xl md:text-7xl font-black text-white leading-[1.2] tracking-normal"
                 >
                   আপনার সহযোগিতায়
                 </motion.h1>
@@ -85,7 +85,7 @@ const Hero = () => {
               <div className="overflow-hidden">
                 <motion.h1 
                   variants={textRevealVariants}
-                  className="text-5xl md:text-7xl font-black leading-tight tracking-tighter"
+                  className="text-5xl md:text-7xl font-black leading-[1.2] tracking-normal"
                 >
                   <span className="relative inline-block">
                     <span className="relative z-10 text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-orange-600">বদলে যাক একটি জীবন</span>
@@ -101,7 +101,7 @@ const Hero = () => {
               <div className="overflow-hidden">
                 <motion.h1 
                   variants={textRevealVariants}
-                  className="text-5xl md:text-7xl font-black text-white leading-tight tracking-tighter"
+                  className="text-5xl md:text-7xl font-black text-white leading-[1.2] tracking-normal"
                 >
                   সেবার হাত বাড়িয়ে দিন
                 </motion.h1>
