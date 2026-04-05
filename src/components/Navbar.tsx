@@ -5,6 +5,7 @@ import { HandHelping, Menu, X } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -19,7 +20,7 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { name: 'হোম', href: '#' },
+    { name: 'হোম', href: '/' },
     { name: 'আমাদের সম্পর্কে', href: '#about' },
     { name: 'লক্ষ্য', href: '#mission' },
     { name: 'প্রকল্পসমূহ', href: '#projects' },
@@ -37,15 +38,17 @@ const Navbar = () => {
           animate={{ opacity: 1, x: 0 }}
           className="flex items-center gap-3"
         >
-          <div className="bg-orange-600 p-2.5 rounded-xl shadow-lg shadow-orange-200">
-            <HandHelping className="text-white w-6 h-6" />
-          </div>
-          <span className={cn(
-            "font-extrabold text-xl tracking-tight transition-colors duration-300",
-            isScrolled ? "text-slate-900" : "text-slate-900 md:text-white"
-          )}>
-            দুস্থ মানব কল্যাণ সমিতি
-          </span>
+          <Link to="/" className="flex items-center gap-3">
+            <div className="bg-orange-600 p-2.5 rounded-xl shadow-lg shadow-orange-200">
+              <HandHelping className="text-white w-6 h-6" />
+            </div>
+            <span className={cn(
+              "font-extrabold text-xl tracking-tight transition-colors duration-300",
+              isScrolled ? "text-slate-900" : "text-slate-900 md:text-white"
+            )}>
+              দুস্থ মানব কল্যাণ সমিতি
+            </span>
+          </Link>
         </motion.div>
 
         {/* Desktop Menu */}
@@ -71,9 +74,11 @@ const Navbar = () => {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 0.5 }}
           >
-            <Button className="bg-orange-600 hover:bg-orange-700 text-white rounded-full px-8 shadow-lg shadow-orange-200 transition-transform hover:scale-105 active:scale-95">
-              দান করুন
-            </Button>
+            <Link to="/donate">
+              <Button className="bg-orange-600 hover:bg-orange-700 text-white rounded-full px-8 shadow-lg shadow-orange-200 transition-transform hover:scale-105 active:scale-95">
+                দান করুন
+              </Button>
+            </Link>
           </motion.div>
         </div>
 
@@ -108,9 +113,11 @@ const Navbar = () => {
                 {link.name}
               </a>
             ))}
-            <Button className="bg-orange-600 hover:bg-orange-700 text-white w-full py-6 text-lg font-bold">
-              দান করুন
-            </Button>
+            <Link to="/donate" onClick={() => setIsMobileMenuOpen(false)}>
+              <Button className="bg-orange-600 hover:bg-orange-700 text-white w-full py-6 text-lg font-bold">
+                দান করুন
+              </Button>
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>
