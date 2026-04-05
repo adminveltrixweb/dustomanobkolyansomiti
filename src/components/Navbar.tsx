@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Heart, Menu, X } from 'lucide-react';
+import { HandHelping, Menu, X } from 'lucide-react';
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { motion, AnimatePresence } from 'framer-motion';
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -27,68 +28,92 @@ const Navbar = () => {
 
   return (
     <nav className={cn(
-      "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 py-4",
-      isScrolled ? "bg-white/80 backdrop-blur-md shadow-sm py-3" : "bg-transparent"
+      "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 py-4",
+      isScrolled ? "bg-white/90 backdrop-blur-lg shadow-md py-3" : "bg-transparent"
     )}>
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <div className="bg-orange-500 p-2 rounded-full">
-            <Heart className="text-white w-6 h-6" />
+        <motion.div 
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="flex items-center gap-3"
+        >
+          <div className="bg-orange-600 p-2.5 rounded-xl shadow-lg shadow-orange-200">
+            <HandHelping className="text-white w-6 h-6" />
           </div>
           <span className={cn(
-            "font-bold text-xl tracking-tight",
+            "font-extrabold text-xl tracking-tight transition-colors duration-300",
             isScrolled ? "text-slate-900" : "text-slate-900 md:text-white"
           )}>
             দুস্থ মানব কল্যাণ সমিতি
           </span>
-        </div>
+        </motion.div>
 
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
+          {navLinks.map((link, index) => (
+            <motion.a
               key={link.name}
               href={link.href}
+              initial={{ opacity: 0, y: -10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: index * 0.1 }}
               className={cn(
-                "text-sm font-medium transition-colors hover:text-orange-500",
+                "text-sm font-semibold transition-all hover:text-orange-500 relative group",
                 isScrolled ? "text-slate-600" : "text-white/90"
               )}
             >
               {link.name}
-            </a>
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-orange-500 transition-all group-hover:w-full" />
+            </motion.a>
           ))}
-          <Button className="bg-orange-500 hover:bg-orange-600 text-white rounded-full px-6">
-            দান করুন
-          </Button>
+          <motion.div
+            initial={{ opacity: 0, scale: 0.8 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ delay: 0.5 }}
+          >
+            <Button className="bg-orange-600 hover:bg-orange-700 text-white rounded-full px-8 shadow-lg shadow-orange-200 transition-transform hover:scale-105 active:scale-95">
+              দান করুন
+            </Button>
+          </motion.div>
         </div>
 
         {/* Mobile Toggle */}
         <button 
-          className="md:hidden text-slate-900"
+          className={cn(
+            "md:hidden p-2 rounded-lg transition-colors",
+            isScrolled ? "text-slate-900" : "text-slate-900 md:text-white"
+          )}
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
         >
-          {isMobileMenuOpen ? <X /> : <Menu />}
+          {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
       </div>
 
       {/* Mobile Menu */}
-      {isMobileMenuOpen && (
-        <div className="absolute top-full left-0 right-0 bg-white border-t shadow-xl p-6 flex flex-col gap-4 md:hidden animate-in slide-in-from-top duration-300">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className="text-lg font-medium text-slate-700 hover:text-orange-500"
-              onClick={() => setIsMobileMenuOpen(false)}
-            >
-              {link.name}
-            </a>
-          ))}
-          <Button className="bg-orange-500 hover:bg-orange-600 text-white w-full">
-            দান করুন
-          </Button>
-        </div>
-      )}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div 
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            className="absolute top-full left-0 right-0 bg-white border-t shadow-2xl p-6 flex flex-col gap-4 md:hidden overflow-hidden"
+          >
+            {navLinks.map((link) => (
+              <a
+                key={link.name}
+                href={link.href}
+                className="text-lg font-bold text-slate-700 hover:text-orange-600 transition-colors"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {link.name}
+              </a>
+            ))}
+            <Button className="bg-orange-600 hover:bg-orange-700 text-white w-full py-6 text-lg font-bold">
+              দান করুন
+            </Button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };
