@@ -8,7 +8,6 @@ import Projects from '@/components/Projects';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import LoadingScreen from '@/components/LoadingScreen';
-import { MadeWithDyad } from "@/components/made-with-dyad";
 import { motion, useScroll, useSpring, AnimatePresence } from 'framer-motion';
 import { BookOpen, HeartPulse, Briefcase, Sparkles } from 'lucide-react';
 
@@ -145,7 +144,6 @@ const Index = () => {
           <Contact />
         </main>
         <Footer />
-        <MadeWithDyad />
       </div>
     </>
   );

@@ -81,7 +81,12 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-slate-900 pt-12 flex flex-col md:flex-row justify-between items-center gap-8 text-sm font-bold tracking-wide">
-          <p>© ২০২৪ দুস্থ মানব কল্যাণ সমিতি। সর্বস্বত্ব সংরক্ষিত।</p>
+          <div className="space-y-2 text-center md:text-left">
+            <p>© ২০২৪ দুস্থ মানব কল্যাণ সমিতি। সর্বস্বত্ব সংরক্ষিত।</p>
+            <p className="text-slate-500">
+              Engineered by <a href="https://www.veltrixweb.net.in/" target="_blank" rel="noopener noreferrer" className="text-orange-500 hover:underline">VeltrixWeb Technologies</a>
+            </p>
+          </div>
           <div className="flex gap-10">
             <a href="#" className="hover:text-white transition-colors">গোপনীয়তা নীতি</a>
             <a href="#" className="hover:text-white transition-colors">শর্তাবলী</a>
